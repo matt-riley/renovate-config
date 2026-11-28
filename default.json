@@ -49,20 +49,6 @@
       "description": "Skip minimumReleaseAge for digest/pin/lockfile updates without release timestamps (renovatebot/renovate#45236)",
       "matchUpdateTypes": ["digest", "pinDigest", "lockFileMaintenance"],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
-    },
-    {
-      "description": "Never automerge matt-riley/go-api-template. Its CI is Woodpecker and does not report status checks to GitHub.",
-      "matchRepositories": ["matt-riley/go-api-template"],
-      "matchPackageNames": ["*"],
-      "automerge": false,
-      "platformAutomerge": false
-    },
-    {
-      "description": "Never automerge lock file maintenance on matt-riley/go-api-template either",
-      "matchRepositories": ["matt-riley/go-api-template"],
-      "matchUpdateTypes": ["lockFileMaintenance"],
-      "automerge": false,
-      "platformAutomerge": false
     }
   ],
   "vulnerabilityAlerts": {
