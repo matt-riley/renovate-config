@@ -24,7 +24,6 @@ Automerge is off unless a rule turns it on.
 | `patch`, `digest`, `pinDigest` | After GitHub reports passing status checks |
 | GitHub Actions `pin`, `digest`, `pinDigest` | After GitHub reports passing status checks |
 | `minor`, other `pin`, `major` | No |
-| `matt-riley/go-api-template` (any update) | No |
 | Vulnerability alerts | No, and they stay out of the weekly batches |
 | Zig packages, Terraform/OpenTofu runtime | No |
 
@@ -32,7 +31,7 @@ Automerge is off unless a rule turns it on.
 
 **Automerge needs real CI that reports checks to GitHub.** Renovate treats a branch as green when every check GitHub reports has passed. It cannot tell a test run from any other check. The GitGuardian app reports `GitGuardian Security Checks` on every pull request in every `matt-riley` repository, so a repository with no CI of its own still shows a green check once the secret scan passes, and would automerge on that alone. Only a repository with workflows (or another CI) that build or test pull requests and report the result to GitHub should automerge.
 
-`matt-riley/go-api-template` is excluded explicitly, because its tests run on Woodpecker, which does not report to GitHub. Any other repository without CI that reports to GitHub must extend `no-automerge` last (after any `schedule-*` preset; the two do not overlap):
+Any repository without CI that reports to GitHub must extend `no-automerge` last (after any `schedule-*` preset; the two do not overlap):
 
 ```json
 {
@@ -52,7 +51,7 @@ These repositories extend `no-automerge` because their only GitHub check is GitG
 
 If you add real CI to one of them, remove `no-automerge` from its `extends` to let green patch and digest updates automerge again.
 
-Lock file maintenance still automerges when status checks pass. It follows the same weekday window and is never grouped with dependency updates. It does not automerge on `go-api-template`.
+Lock file maintenance still automerges when status checks pass. It follows the same weekday window and is never grouped with dependency updates.
 
 ## Weekly schedule
 
@@ -81,7 +80,7 @@ Alphabetical round-robin across Monday–Friday. New repositories should extend 
 | `dots-cli` | `schedule-friday` |
 | `elysia-crud-template` | `schedule-wednesday` |
 | `gh-mfmatt` | `schedule-friday` |
-| `go-api-template` | `schedule-monday` (automerge already disabled) |
+| `go-api-template` | `schedule-monday` |
 | `homestead` | `schedule-friday` |
 | `hopcli` | `schedule-tuesday` |
 | `infra` | `schedule-tuesday` |
@@ -129,4 +128,4 @@ Add a `.github/renovate.json` file in your repo. Put the schedule preset last:
 - `"github>matt-riley/renovate-config"` loads `default.json`.
 - Add only the additional presets your project needs.
 - Extend at most one `schedule-*` preset, and extend it after the other presets so it wins. `no-automerge`, if needed, can come after it.
-- Extend `no-automerge` last if CI does not report checks to GitHub. A GitGuardian check on its own does not count. `go-api-template` is already covered by `default`.
+- Extend `no-automerge` last if CI does not report checks to GitHub. A GitGuardian check on its own does not count.
